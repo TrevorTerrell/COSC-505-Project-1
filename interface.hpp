@@ -1,0 +1,45 @@
+#include <iostream>
+
+
+/**
+ * @brief Clears the terminal.
+ * 
+ * This function clears the terminal using the appropriate command depending
+ * on the system. 
+ * 
+ * This function was created with the help of Google's AI Overview on 1/21/26.
+ */
+void ClearScreen(){
+    #ifdef _WIN32
+        std::system("cls");
+    #else
+        //Unix systems
+        std::system("clear")
+    #endif
+}
+
+/**
+ * @brief Pauses the program until a key is pressed.
+ */
+void PauseScreen(){
+    std::cout << "Press Enter to continue...";
+    std::cin.get();
+    std::cin.get();
+}
+
+/**
+ * @brief Prints the calculator options to the terminal.
+ */
+char PresentMenu(){
+    char input;
+
+    ClearScreen();
+    std::cout << "Calculator Modes:\n";
+    std::cout << "\t1) Cartesian Distance\n";
+    std::cout << "\t2) Vector * Matrix\n";
+    std::cout << "\t3) Normalize\n";
+    std::cout << "Enter mode or 'q' to quit:\n";
+    std::cin >> input;
+
+    return input;
+}
