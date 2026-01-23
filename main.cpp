@@ -1,4 +1,5 @@
 #include <iostream>
+#include "third_party/Eigen/Dense"
 #include "interface.hpp"
 #include "calculators.hpp"
 
@@ -14,6 +15,11 @@ int main(){
         case ('1'):
             CartesianDistance();
             goto menu_start;        
+            break;
+
+        case ('2'):
+            VectorTimesMatrix();
+            goto menu_start;
             break;
 
         default:
