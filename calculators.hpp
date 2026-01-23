@@ -88,7 +88,8 @@ void CartesianDistance(){
     restart:
 
     ClearScreen();
-    std::cout << "Enter the coordinates for the two points as \'(x1, y1) (x2, y2)\':\n";
+    std::cout << "Enter the coordinates for the two points as:";
+    std::cout << "(x1, y1) (x2, y2)\n";
    
     //Getting point values
     for (uint_fast8_t i = 0; i < 4; i++){
@@ -104,7 +105,9 @@ void CartesianDistance(){
     
     //Distance formula; reusing value
     value = sqrt(pow(pos[0] - pos[2], 2) + pow(pos[1] - pos[3], 2));
-    std::cout << "The distance between points (" << pos[0] << "," << pos[1] << ") and (" << pos[2] << "," << pos[3] << ") is " << value << ".\n";
+    std::cout << "Point 1:\n" << "\t(" << pos[0] << ", " << pos[1] << ")\n";
+    std::cout << "Point 2:\n" << "\t(" << pos[2] << ", " << pos[3] << ")\n";
+    std::cout << "Distance:\n" << "\t" << value << "\n";
 
     PauseScreen();
 }
@@ -121,7 +124,7 @@ void VectorTimesMatrix(){
     restart:
 
     ClearScreen();
-    std::cout << "Enter the values for the vector of length 3 and for the matrix of size 3x3 as follows:\n";
+    std::cout << "Enter the values for the vector of length 3 and for the matrix of size 3x3 as:\n";
     std::cout << "[v1, v2, v3] [m11, m12, m13; m21, m22, m23; m31, m32, m33]\n";
 
     //Geting vector inputs
@@ -140,7 +143,7 @@ void VectorTimesMatrix(){
         for (uint_fast8_t j = 0; j < 3; j++){
             std::cin >> input;
             mat(i,j) = CleanSToD(input);
-            if (std::isnan(mat(i,0))){
+            if (std::isnan(mat(i,j))){
                 std::cout << "SYNTAX ERROR\n";
                 PauseScreen();
                 goto restart;
@@ -155,9 +158,49 @@ void VectorTimesMatrix(){
                                 "\t " << mat(2,0) << ", " << mat(2,1) << ", " << mat(2,2) << "]\n";
 
     //Solve
-    Eigen::Matrix<double, 1, 3> result_vec = vec * mat;
-    std::cout << "vector * matrix =" << "\t[" << result_vec(0,0) << ", " << result_vec(0,1) << ", " << result_vec(0,2) << "]\n";
+    //Library method
+    Eigen::Matrix<double, 1, 3> lib_vec = vec * mat;
+
+    //Loop method
+    Eigen::Matrix<double, 1, 3> scratch_vec;
+    for (uint_fast8_t i = 0; i < vec.rows(); i++)
+        for (uint_fast8_t j = 0; j < mat.cols(); j++)
+            for (uint_fast8_t k = 0; k < vec.cols(); k++)
+                scratch_vec(i, j) += vec(i, k) * mat(k, j);
+
+    std::cout << "vector * matrix (found using the Eigen library):\n" << "\t[" << lib_vec(0,0) << ", " << lib_vec(0,1) << ", " << lib_vec(0,2) << "]\n";
+    std::cout << "vector * matrix (found using dot product):\n" << "\t[" << scratch_vec(0,0) << ", " << scratch_vec(0,1) << ", " << scratch_vec(0,2) << "]\n";
     
     PauseScreen();
 }
 
+void Normalize(){
+    Eigen::Matrix<double, 1, 3> vec;
+    std::string input;
+
+    restart:
+
+    ClearScreen();
+    std::cout << "Enter the values for the vector of length 3:\n";
+    std::cout << "[v1, v2, v3]\n";
+
+    //Geting vector inputs
+    for (uint_fast8_t i = 0; i < 3; i++){
+        std::cin >> input;
+        vec(0,i) = CleanSToD(input);
+        if (std::isnan(vec(0,i))){
+            std::cout << "SYNTAX ERROR\n";
+            PauseScreen();
+            goto restart;
+        }
+    }
+
+    //Printing Inputs to screen for verification
+    std::cout << "vector:\n" << "\t[" << vec(0,0) << ", " << vec(0,1) << ", " << vec(0,2) << "]\n";
+
+    //Solve
+    vec.normalize();
+    std::cout << "Normalized vector:\n" << "\t[" << vec(0,0) << ", " << vec(0,1) << ", " << vec(0,2) << "]\n";
+
+    PauseScreen();
+}

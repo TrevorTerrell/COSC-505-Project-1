@@ -17,13 +17,20 @@ void ClearScreen(){
         std::system("clear")
     #endif
 }
+/**
+ * @brief Clears the input stream.
+ */
+void ClearStream(){
+    std::cin.clear();
+    std::cin.ignore(INT32_MAX, '\n');
+}
 
 /**
  * @brief Pauses the program until a key is pressed.
  */
 void PauseScreen(){
+    ClearStream();
     std::cout << "Press Enter to continue...";
-    std::cin.get();
     std::cin.get();
 }
 
