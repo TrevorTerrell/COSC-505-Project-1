@@ -4,7 +4,12 @@
 #include "calculators.hpp"
 
 int main(){
+    //Using goto jumps to prevent the need for while loops. The use of a goto
+    //does not necessarily simplify the logic (its jut as easy to follow imo)
+    //but I try to limit the depth of nested functions for readability.
     menu_start:
+    //PresentMenu() returns a char representing the option chosen. switch-case
+    //statement is used to run the desired sub-program.
     char mode = PresentMenu();
 
     switch (mode) {

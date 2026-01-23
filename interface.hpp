@@ -1,4 +1,6 @@
 #include <iostream>
+//interface.hpp contains the functions for all UI stuff except for the
+//individual calculators. 
 
 
 /**
@@ -11,6 +13,7 @@
  */
 void ClearScreen(){
     #ifdef _WIN32
+        //Windows systems
         std::system("cls");
     #else
         //Unix systems
@@ -22,7 +25,7 @@ void ClearScreen(){
  */
 void ClearStream(){
     std::cin.clear();
-    std::cin.ignore(INT32_MAX, '\n');
+    std::cin.ignore(UINT32_MAX, '\n');
 }
 
 /**
@@ -47,6 +50,9 @@ char PresentMenu(){
     std::cout << "\t3) Normalize\n";
     std::cout << "Enter mode or 'q' to quit:\n";
     std::cin >> input;
+
+    //io stream needs to be cleared incase multiple characters were typed
+    ClearStream();
 
     return input;
 }

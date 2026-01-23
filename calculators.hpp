@@ -3,7 +3,9 @@
 #include <vector>
 #include <cmath>
 
-///Backend (things used by the calculators)
+//calculators.hpp contains functions specific to the calculators.
+//Here I use several for loops while obtaining user inputs. I use unsigned ints
+//because I know that I'll never go into the negatives.
 
 /**
  * @brief Splits a string according to a delimiter.
@@ -17,11 +19,14 @@
  */
 std::vector<std::string> SplitString(std::string str, char separator){
     std::vector<std::string> split_string;
+    std::string split;
     int start = 0, width = 0;
 
-    for (uint32_t i = 0; i <= str.size(); i++){
-        if (str[i] == separator || i == str.size()){
-            std::string split;
+    //pre-computing string size to minimize operations
+    const size_t size = str.size();
+    for (uint32_t i = 0; i <= size; ++i){
+        if (str[i] == separator || i == size){
+            split ="";
 
             width = i - start;
             split.append(str, start, width);
@@ -33,25 +38,6 @@ std::vector<std::string> SplitString(std::string str, char separator){
     return split_string;
 }
 
-// /**
-//  * @brief Converts "(x,y)" into a 'point_2d'.
-//  * 
-//  * @param text Must be in the form "(x,y)".
-//  */
-// point_2d PointFromText(std::string text){
-//     point_2d point;
-
-//     //Removes the () from the point.
-//     text.erase(text.end() - 1);
-//     text.erase(text.begin());
-
-//     std::vector<std::string> values = SplitString(text, ',');
-//     point.x = std::stod(values[0]);
-//     point.y = std::stod(values[1]);
-
-//     return point;
-// }
-
 /**
  * @brief Converts a string into a double after removing non-numerals.
  * 
@@ -61,12 +47,15 @@ std::vector<std::string> SplitString(std::string str, char separator){
  * string.
  */
 double CleanSToD(std::string text){
+    //Remove non-numerals from the back
     while (!std::isdigit(text.back()) && !text.empty())
         text.erase(text.end() - 1);
 
+    //Remove non-numerals from the front
     while (!std::isdigit(text.front()) && !text.empty())
         text.erase(text.begin());
     
+    //Return NaN if no numerals
     if (text.size() <= 0)
         return double(NAN);
     else
@@ -92,9 +81,10 @@ void CartesianDistance(){
     std::cout << "(x1, y1) (x2, y2)\n";
    
     //Getting point values
-    for (uint_fast8_t i = 0; i < 4; i++){
+    for (uint_fast8_t i = 0; i < 4; ++i){
         std::cin >> input;
         value = CleanSToD(input);
+        //No numbers input checking
         if (std::isnan(value)){
             std::cout << "SYNTAX ERROR\n";
             PauseScreen();
@@ -128,7 +118,7 @@ void VectorTimesMatrix(){
     std::cout << "[v1, v2, v3] [m11, m12, m13; m21, m22, m23; m31, m32, m33]\n";
 
     //Geting vector inputs
-    for (uint_fast8_t i = 0; i < 3; i++){
+    for (uint_fast8_t i = 0; i < 3; ++i){
         std::cin >> input;
         vec(0,i) = CleanSToD(input);
         if (std::isnan(vec(0,i))){
@@ -139,8 +129,8 @@ void VectorTimesMatrix(){
     }
 
     //Getting matrix inputs
-    for (uint_fast8_t i = 0; i < 3; i++){
-        for (uint_fast8_t j = 0; j < 3; j++){
+    for (uint_fast8_t i = 0; i < 3; ++i){
+        for (uint_fast8_t j = 0; j < 3; ++j){
             std::cin >> input;
             mat(i,j) = CleanSToD(input);
             if (std::isnan(mat(i,j))){
@@ -157,15 +147,16 @@ void VectorTimesMatrix(){
                                 "\t " << mat(1,0) << ", " << mat(1,1) << ", " << mat(1,2) << ";\n" <<
                                 "\t " << mat(2,0) << ", " << mat(2,1) << ", " << mat(2,2) << "]\n";
 
-    //Solve
+    ///Solve
     //Library method
     Eigen::Matrix<double, 1, 3> lib_vec = vec * mat;
 
     //Loop method
-    Eigen::Matrix<double, 1, 3> scratch_vec;
-    for (uint_fast8_t i = 0; i < vec.rows(); i++)
-        for (uint_fast8_t j = 0; j < mat.cols(); j++)
-            for (uint_fast8_t k = 0; k < vec.cols(); k++)
+    const size_t i_max = vec.rows(), j_max = mat.cols(), k_max = vec.cols();
+    Eigen::Matrix<double, i_max, j_max> scratch_vec;
+    for (uint_fast8_t i = 0; i < i_max; ++i)
+        for (uint_fast8_t j = 0; j < j_max; ++j)
+            for (uint_fast8_t k = 0; k < k_max; ++k)
                 scratch_vec(i, j) += vec(i, k) * mat(k, j);
 
     std::cout << "vector * matrix (found using the Eigen library):\n" << "\t[" << lib_vec(0,0) << ", " << lib_vec(0,1) << ", " << lib_vec(0,2) << "]\n";
@@ -185,7 +176,7 @@ void Normalize(){
     std::cout << "[v1, v2, v3]\n";
 
     //Geting vector inputs
-    for (uint_fast8_t i = 0; i < 3; i++){
+    for (uint_fast8_t i = 0; i < 3; ++i){
         std::cin >> input;
         vec(0,i) = CleanSToD(input);
         if (std::isnan(vec(0,i))){
